@@ -1171,9 +1171,9 @@ struct MountPointStateMachine
         template <typename AnyState>
         State operator()(const AnyState& state)
         {
-            LogMsg(Logger::Info, name,
+            LogMsg(Logger::Info, state.machine.name,
                    " Udev State: ", static_cast<int>(devState));
-            LogMsg(Logger::Critical, name,
+            LogMsg(Logger::Critical, state.machine.name,
                    " If you receiving this error, this means "
                    "your FSM is broken. Rethink!");
             return state;
