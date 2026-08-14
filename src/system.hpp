@@ -108,7 +108,7 @@ class NBDDevice
     {
         return value < rhs.value;
     }
-    explicit operator bool()
+    explicit operator bool() const
     {
         return (value != unknown);
     }
