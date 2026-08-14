@@ -242,13 +242,13 @@ struct MountPointStateMachine
         }
 
       private:
-        std::string getObjectPath(const MountPointStateMachine& machine)
+        static std::string getObjectPath(const MountPointStateMachine& machine)
         {
             LogMsg(Logger::Debug, "getObjectPath entry()");
             return machine.getObjectPath();
         }
 
-        std::string getObjectPath(const InitialState& state)
+        static std::string getObjectPath(const InitialState& state)
         {
             return getObjectPath(state.machine);
         }
@@ -448,7 +448,7 @@ struct MountPointStateMachine
                 using optional_fd = std::variant<int, unix_fd>;
 
                 iface->register_method(
-                    "Mount", [&machine = state.machine, this, handleMount](
+                    "Mount", [&machine = state.machine, handleMount](
                                  boost::asio::yield_context yield,
                                  std::string imgUrl, bool rw, optional_fd fd) {
                         LogMsg(Logger::Info, "[App]: Mount called on ",
@@ -529,7 +529,7 @@ struct MountPointStateMachine
             else
             {
                 iface->register_method(
-                    "Mount", [&machine = state.machine, this,
+                    "Mount", [&machine = state.machine,
                               handleMount](boost::asio::yield_context yield) {
                         LogMsg(Logger::Info, "[App]: Mount called on ",
                                getObjectPath(machine), machine.name);
