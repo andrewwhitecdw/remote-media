@@ -40,7 +40,7 @@ struct monitorDeleter
     void operator()(udev_monitor* desc) const
     {
         udev_monitor_unref(desc);
-    };
+    }
 };
 
 struct deviceDeleter
