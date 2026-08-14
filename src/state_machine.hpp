@@ -781,6 +781,7 @@ struct MountPointStateMachine
                 LogMsg(Logger::Error, machine.name, 
                     " Failed to stat file: ", imagePath, 
                     " errno: ", errno);
+                close(fd);
                 return ReadyState(state, std::errc::io_error,
                     "Failed to stat local file");
             }
