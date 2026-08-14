@@ -608,7 +608,7 @@ struct UsbGadget : private FsHelper
         {
             echoToFile(gadgetDir / "UDC", "");
         }
-        catch (std::ofstream::failure& e)
+        catch (const std::ofstream::failure& e)
         {
             LogMsg(Logger::Debug,
                    "[App]: UsbGadget UDC unbind: ", e.what());
