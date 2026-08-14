@@ -522,7 +522,6 @@ struct MountPointStateMachine
                         catch (...)
                         {
                             throw;
-                            return false;
                         }
                     });
             }
