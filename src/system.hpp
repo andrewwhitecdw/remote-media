@@ -540,7 +540,7 @@ struct UsbGadget : private FsHelper
         const fs::path configDir = gadgetDir / "configs/c.1";
         const fs::path massStorageDir = configDir / "mass_storage.usb0";
         const fs::path configStringsDir = configDir / "strings/0x409";
-        const std::regex gadgetDirRegex("gadget.[0-9]");
+        const std::regex gadgetDirRegex(R"(gadget\.[0-9])");
 
         if (change == StateChange::inserted)
         {
