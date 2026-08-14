@@ -383,7 +383,6 @@ struct MountPointStateMachine
                     catch (InvalidStateError& e)
                     {
                         throw sdbusplus::exception::SdBusError(EPERM, e.what());
-                        return false;
                     }
 
                     boost::asio::steady_timer timer(machine.ioc.get());
