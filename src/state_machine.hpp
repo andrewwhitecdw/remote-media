@@ -215,8 +215,7 @@ struct MountPointStateMachine
             std::shared_ptr<sdbusplus::asio::connection> bus,
             std::shared_ptr<sdbusplus::asio::object_server> objServer) :
             BasicEvent(__FUNCTION__),
-            bus(bus), objServer(objServer),
-            emitMountEvent(std::move(emitMountEvent))
+            bus(bus), objServer(objServer)
         {}
 
         State operator()(const InitialState& state)
@@ -543,7 +542,6 @@ struct MountPointStateMachine
 
         std::shared_ptr<sdbusplus::asio::connection> bus;
         std::shared_ptr<sdbusplus::asio::object_server> objServer;
-        std::function<void(void)> emitMountEvent;
     };
 
     struct MountEvent : public BasicEvent
