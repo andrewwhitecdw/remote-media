@@ -333,7 +333,7 @@ class DeviceMonitor
             std::pair<NBDDevice, StateChange>(device, StateChange::unknown));
     }
 
-    StateChange getState(const NBDDevice& device)
+    StateChange getState(const NBDDevice& device) const
     {
         auto monitoredDevice = devices.find(device);
         if (monitoredDevice != devices.cend())
