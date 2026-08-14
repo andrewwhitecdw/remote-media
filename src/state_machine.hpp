@@ -174,7 +174,7 @@ struct MountPointStateMachine
         {
             LogMsg(Logger::Critical, state.machine.name, " Unexpected event ",
                    eventName, " received in ", state.stateName,
-                   "state. Review and correct state transisions.");
+                   " state. Review and correct state transitions.");
         }
         virtual State operator()(const InitialState& state)
         {
